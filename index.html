@@ -103,9 +103,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   line-height: .98;
   letter-spacing: -.067em;
 }
+.hero-title-prefix { position: relative; }
 .hero-role-word {
   display: block;
   overflow: clip;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #2f5890;
   font-size: clamp(3.35rem, 10.8vw, 9.75rem);
   font-weight: 680;
@@ -113,6 +117,35 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   line-height: 1.06;
 }
 .hero-role-word > span { display: block; }
+.hero-role-word:disabled { cursor: default; }
+.hero-role-word:not(:disabled):hover { color: #244877; }
+.hero-role-motion {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #395571;
+  transform: translateY(-50%);
+}
+.hero-role-motion svg {
+  box-sizing: content-box;
+  width: 13px;
+  height: 13px;
+  padding: 6px;
+  border: 1px solid #ccd8e8;
+  border-radius: 50%;
+  background: #f8faff;
+}
+.hero-role-motion:hover svg { background: #e2ebf8; }
+.hero-role-motion[data-playing="true"] .role-play-icon,
+.hero-role-motion[data-playing="false"] .role-pause-icon { display: none; }
 .hero-description {
   max-width: 590px;
   margin: 17px auto 0;
@@ -553,11 +586,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
       </div>
       <div class="hero-copy">
         <p class="hero-audience">For owner-operators and small fleets</p>
-        <h1 id="hero-title">
-          <span class="sr-only">Your personal assistant.</span>
-          <span aria-hidden="true">Your personal</span>
-          <span class="hero-role-word" aria-hidden="true"><span id="hero-role">assistant.</span></span>
+        <h1 id="hero-title" aria-label="Your personal assistant.">
+          <span class="hero-title-prefix">
+            <span aria-hidden="true">Your personal</span>
+            <button class="hero-role-motion" id="hero-role-motion" type="button" aria-label="Pause role animation" data-playing="true" hidden>
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="role-play-icon" d="M5 3v10l8-5z"/>
+                <path class="role-pause-icon" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+              </svg>
+            </button>
+          </span>
+          <button class="hero-role-word" id="hero-role-next" type="button" aria-label="Show next assistant role" disabled>
+            <span id="hero-role" aria-hidden="true">assistant.</span>
+          </button>
         </h1>
+        <span class="sr-only" id="hero-role-announcement" role="status"></span>
         <p class="hero-description">AI that books better loads at better rates and handles updates from pickup to delivery.</p>
         <a class="button" href="mailto:harpreet@truemile.ai?subject=Getting%20started%20with%20TrueMile" aria-label="Get started free by email">Get started free</a>
       </div>
@@ -755,23 +798,61 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   </template>
 
   <script>
+    const roles = ['planner.', 'dispatcher.', 'back office.', 'assistant.'];
     const heroRole = document.querySelector('#hero-role');
-    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      heroRole.textContent = 'planner.';
-      ['dispatcher.', 'back office.', 'assistant.'].forEach((role, index) => {
-        window.setTimeout(async () => {
-          await heroRole.animate(
-            [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-.46em)' }],
-            { duration: 150, easing: 'ease-in', fill: 'forwards' }
-          ).finished;
-          heroRole.textContent = role;
-          heroRole.animate(
-            [{ opacity: 0, transform: 'translateY(.46em)' }, { opacity: 1, transform: 'translateY(0)' }],
-            { duration: 190, easing: 'ease-out', fill: 'forwards' }
-          );
-        }, (index + 1) * 1450);
-      });
+    const nextRoleButton = document.querySelector('#hero-role-next');
+    const motionButton = document.querySelector('#hero-role-motion');
+    const roleAnnouncement = document.querySelector('#hero-role-announcement');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let roleIndex = reducedMotion.matches ? roles.length - 1 : 0;
+    let playing = true;
+    let roleTimer;
+    let roleAnimation;
+
+    function scheduleRole() {
+      window.clearTimeout(roleTimer);
+      if (playing && !reducedMotion.matches) {
+        roleTimer = window.setTimeout(advanceRole, 2200);
+      }
     }
+
+    function advanceRole() {
+      roleIndex = (roleIndex + 1) % roles.length;
+      roleAnimation?.cancel();
+      heroRole.textContent = roles[roleIndex];
+      if (!reducedMotion.matches) {
+        roleAnimation = heroRole.animate(
+          [{ opacity: 0, transform: 'translateY(.38em)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 240, easing: 'ease-out' }
+        );
+      }
+      scheduleRole();
+    }
+
+    function updateRoleMotionControl() {
+      motionButton.hidden = reducedMotion.matches;
+      motionButton.dataset.playing = String(playing);
+      const label = playing ? 'Pause role animation' : 'Resume role animation';
+      motionButton.setAttribute('aria-label', label);
+      motionButton.title = label;
+      scheduleRole();
+    }
+
+    heroRole.textContent = roles[roleIndex];
+    nextRoleButton.disabled = false;
+    nextRoleButton.addEventListener('click', () => {
+      advanceRole();
+      roleAnnouncement.textContent = 'Current role: ' + roles[roleIndex];
+    });
+    motionButton.addEventListener('click', () => {
+      playing = !playing;
+      updateRoleMotionControl();
+    });
+    reducedMotion.addEventListener('change', () => {
+      roleAnimation?.cancel();
+      updateRoleMotionControl();
+    });
+    updateRoleMotionControl();
 
     const conversation = document.querySelector('#conversation');
     const initialConversation = [...conversation.children].map((part) => part.cloneNode(true));
