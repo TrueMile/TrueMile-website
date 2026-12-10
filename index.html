@@ -17,8 +17,8 @@
   color-scheme: dark;
   --paper: #0c0c0e;
   --ink: #f3f1ef;
-  --muted: #bdb8bd;
-  --line: #2c2a2e;
+  --muted: #bfb7b2;
+  --line: #2e2824;
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-synthesis: none;
 }
@@ -74,7 +74,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   align-items: center;
   min-height: 44px;
   padding: 8px 15px;
-  border: 1px solid #454048;
+  border: 1px solid #45403b;
   border-radius: 40px;
   white-space: nowrap;
 }
@@ -89,9 +89,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   gap: 18px 24px;
   min-height: 692px;
   padding: 20px clamp(48px, 6.2vw, 96px) 30px;
-  border: 1px solid #29262d;
+  border: 1px solid #372925;
   border-radius: 24px;
-  background: #141218;
+  background: #161211;
   color: #fffaf5;
 }
 .hero::before {
@@ -100,9 +100,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 72% 112% at 89% 109%, #65413e 0%, #4f3647 33%, #332836 57%, transparent 83%),
-    radial-gradient(ellipse 67% 125% at 93% -23%, #3c364b 0%, #272332 64%, transparent 100%),
-    linear-gradient(105deg, #141217 10%, #201c25 100%);
+    radial-gradient(ellipse 72% 112% at 89% 109%, #a24e29 0%, #703b27 33%, #3e2a22 57%, transparent 83%),
+    radial-gradient(ellipse 67% 125% at 93% -23%, #433027 0%, #2a211d 64%, transparent 100%),
+    linear-gradient(105deg, #141210 10%, #211a17 100%);
 }
 .hero h1 {
   font-size: clamp(2.8rem, 5.35vw, 5.2rem);
@@ -126,7 +126,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   margin-top: 27px;
   padding: 10px 20px;
   border-radius: 30px;
-  color: #29212a;
+  color: #31221b;
   background: #fff6ef;
   font-weight: 700;
 }
@@ -153,12 +153,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   border: 1px solid #fff0eb42;
   border-radius: 12px;
   color: #fffaf6;
-  background: linear-gradient(150deg, #746875e8, #413344e8);
+  background: linear-gradient(150deg, #806453e8, #4c3429e8);
   box-shadow: inset 0 1px 0 #fff5eb24, 0 13px 30px #110d1b58;
 }
 @supports (backdrop-filter: blur(1px)) {
   .activity-card {
-    background: linear-gradient(150deg, #e8dbf039, #83648362);
+    background: linear-gradient(150deg, #f5ded03b, #aa6a4862);
     backdrop-filter: blur(16px) saturate(135%);
   }
 }
@@ -172,7 +172,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   background: #ffddcc20;
 }
 .activity-mark svg { width: 16px; height: 16px; }
-.activity-label { display: block; color: #f3e9ef; font-size: .75rem; line-height: 1.1; }
+.activity-label { display: block; color: #f6e9e0; font-size: .75rem; line-height: 1.1; }
 .activity-card strong { display: block; margin-top: 3px; font-size: .875rem; line-height: 1.2; }
 
 .phone {
@@ -182,15 +182,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   padding: 7px;
   border: 1px solid #ddc3bc;
   border-radius: 43px;
-  background: linear-gradient(135deg, #e1d5cb, #67616e 24%, #372c39 64%, #d5b09d);
-  box-shadow: 0 26px 66px #25182470, 0 3px 9px #2b1e2f72, inset 0 0 0 2px #211d25;
+  background: linear-gradient(135deg, #e1d5cb, #70635e 24%, #392b25 64%, #d5b09d);
+  box-shadow: 0 26px 66px #2a191470, 0 3px 9px #2d1b1472, inset 0 0 0 2px #241c18;
 }
 .phone::before, .phone::after {
   content: "";
   position: absolute;
   width: 3px;
   border-radius: 2px;
-  background: #70616c;
+  background: #77625b;
 }
 .phone::before { height: 43px; left: -3px; top: 102px; }
 .phone::after { height: 56px; right: -3px; top: 146px; }
@@ -199,7 +199,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   flex-direction: column;
   min-height: 565px;
   overflow: hidden;
-  border: 1px solid #312b34;
+  border: 1px solid #312923;
   border-radius: 36px;
   color-scheme: light;
   --muted: #605a54;
@@ -216,7 +216,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   font-size: .8125rem;
   font-weight: 700;
 }
-.camera { width: 78px; height: 22px; border-radius: 20px; background: #242025; }
+.camera { width: 78px; height: 22px; border-radius: 20px; background: #24201d; }
 .phone-indicators { justify-self: end; display: flex; }
 .chat-header {
   display: flex;
@@ -241,8 +241,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .sent {
   align-self: flex-end;
   border-bottom-right-radius: 5px;
-  color: #3a2d41;
-  background: #e9ddeb;
+  color: #4a3025;
+  background: #f1ddd1;
 }
 .load-card {
   width: 100%;
@@ -263,7 +263,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   color: var(--muted);
   font-size: .8125rem;
 }
-.load-detail strong { color: #6f3c54; font-size: 1.0625rem; }
+.load-detail strong { color: #763c24; font-size: 1.0625rem; }
 .demo-approve {
   min-height: 44px;
   align-self: flex-end;
@@ -295,9 +295,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   line-height: 1.1;
 }
 .chat-options button[aria-pressed="true"], .chat-options button:hover, .demo-approve:hover {
-  border-color: #dcc7e2;
-  color: #533759;
-  background: #efe5f1;
+  border-color: #e8cab9;
+  color: #673b28;
+  background: #f6e6da;
 }
 .home-indicator { width: 93px; height: 4px; margin: 8px auto 11px; border-radius: 5px; background: #272427; }
 
@@ -312,9 +312,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   gap: 9px;
   min-height: 44px;
   padding: 6px 13px;
-  border: 1px solid #f1e4f338;
+  border: 1px solid #f6e5d938;
   border-radius: 24px;
-  background: #f1e4f310;
+  background: #f6e5d910;
   font-size: 1rem;
   font-weight: 600;
 }
@@ -337,11 +337,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   gap: clamp(16px, 4vw, 52px);
   margin-block: 60px 48px;
   padding: clamp(19px, 3.4vw, 44px);
-  border: 1px solid #3a3239;
+  border: 1px solid #422e27;
   border-radius: 18px;
   background:
-    radial-gradient(ellipse at 0 110%, #533839 0%, transparent 70%),
-    linear-gradient(130deg, #201921, #17161a);
+    radial-gradient(ellipse at 0 110%, #643b2a 0%, transparent 70%),
+    linear-gradient(130deg, #241a16, #181615);
 }
 .product-film h2 {
   font-size: clamp(2rem, 4.25vw, 3.75rem);
@@ -371,9 +371,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   gap: 1px;
   overflow: hidden;
   margin-top: 24px;
-  border: 1px solid #39323d;
+  border: 1px solid #3f342d;
   border-radius: 22px;
-  background: #39323d;
+  background: #3f342d;
 }
 .connection-group {
   display: grid;
@@ -381,12 +381,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   gap: 18px;
   padding: 21px clamp(15px, 2.4vw, 30px) 23px;
   background:
-    radial-gradient(ellipse at 5% 0%, #4532437a, transparent 85%),
-    linear-gradient(140deg, #221c27, #19161b 95%);
+    radial-gradient(ellipse at 5% 0%, #5339287a, transparent 85%),
+    linear-gradient(140deg, #261f1c, #191716 95%);
 }
 .connection-group h3 {
   margin: 0;
-  color: #f5eaf4;
+  color: #f5ece6;
   font-size: 1.1875rem;
   font-weight: 600;
   letter-spacing: -.035em;
@@ -417,13 +417,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   height: 50px;
   border: 1px solid #fff8f0;
   border-radius: 10px;
-  background: linear-gradient(160deg, #fff, #eee9eb);
+  background: linear-gradient(160deg, #fff, #eee9e5);
   box-shadow: 0 7px 14px #100d143e;
 }
 .brand-badge img { width: 45px; height: 35px; object-fit: contain; }
 .brand-badge .wide-mark { width: 57px; }
 .brand-badge .uber-mark { width: 37px; height: 37px; border-radius: 7px; }
-.connection-list strong { color: #f4edf3; font-size: .9375rem; font-weight: 600; line-height: 1.2; }
+.connection-list strong { color: #f4ece7; font-size: .9375rem; font-weight: 600; line-height: 1.2; }
 
 .partnerships {
   display: flex;
@@ -475,8 +475,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   }
   .hero::before {
     background:
-      radial-gradient(ellipse 125% 77% at 92% 92%, #644340 0%, #403041 49%, transparent 100%),
-      linear-gradient(150deg, #151219 35%, #25202c);
+      radial-gradient(ellipse 125% 77% at 92% 92%, #8a4727 0%, #4b3025 49%, transparent 100%),
+      linear-gradient(150deg, #161310 35%, #2c211b);
   }
   .hero h1 { font-size: clamp(2.1rem, 10.8vw, 4.25rem); }
   .hero-copy > p { margin-top: 13px; }
