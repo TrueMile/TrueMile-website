@@ -976,6 +976,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   filter: none;
 }
 
+@media (min-width: 761px) {
+  .hero-copy { translate: clamp(-48px, -3vw, -22px) -30px; }
+}
 @media (max-width: 900px) {
   .connection-grid { width: min(100%, 760px); gap: 34px 26px; }
 }
